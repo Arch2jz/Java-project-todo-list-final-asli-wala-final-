@@ -13,7 +13,7 @@ public class App {
     static MysqlDataSource ds = new MysqlDataSource();
     static Scanner sc = new Scanner(System.in);
 
-    // flag shared between main thread and reminder thread
+
     static volatile boolean running = true;
     static Thread reminderThread;
 
@@ -46,8 +46,8 @@ public class App {
                 case "5" -> deleteTask();
                 case "6" -> exportTasks();
                 case "7" -> {
-                    running = false;              // tell reminder thread to stop
-                    reminderThread.interrupt();   // wake it up if it is sleeping
+                    running = false;              
+                    reminderThread.interrupt();   
                     System.out.println("Bye!");
                     return;
                 }
@@ -56,15 +56,14 @@ public class App {
         }
     }
 
-    // ---------------- THREAD 1: reminder (daemon) ----------------
 
     static void startReminder() {
         reminderThread = new Thread(() -> {
             while (running) {
                 try {
-                    Thread.sleep(60000);   // wait 60 seconds
+                    Thread.sleep(60000);   
                 } catch (InterruptedException e) {
-                    return;                // exit was chosen
+                    return;                
                 }
                 int count = countPending();
                 if (count > 0) {
@@ -73,7 +72,7 @@ public class App {
             }
         }, "reminder-thread");
 
-        reminderThread.setDaemon(true);   // dies automatically when main ends
+        reminderThread.setDaemon(true);   
         reminderThread.start();
     }
 
@@ -94,7 +93,6 @@ public class App {
         return 0;
     }
 
-    // ---------------- THREAD 2: export (Runnable) ----------------
 
     static class ExportTask implements Runnable {
         @Override
@@ -123,7 +121,6 @@ public class App {
         }
     }
 
-    // synchronized so two export threads can't write the same file at once
     static synchronized void writeToFile(List<String> lines) {
         try (PrintWriter pw = new PrintWriter("tasks_export.txt")) {
             for (String line : lines) {
@@ -140,7 +137,6 @@ public class App {
         System.out.println("Export started in background...");
     }
 
-    // ---------------- original code ----------------
 
     static void createTable() {
         String sql = "CREATE TABLE IF NOT EXISTS todos ("
