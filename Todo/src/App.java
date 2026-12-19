@@ -4,9 +4,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class App {
 
@@ -19,7 +17,7 @@ public class App {
 
     public static void main(String[] args) {
         ds.setUser("root");
-        ds.setPassword("Abcde@12345");
+        ds.setPassword(" ");
         ds.setURL("jdbc:mysql://localhost:3306/college");
 
         createTable();
@@ -48,7 +46,7 @@ public class App {
                 case "7" -> {
                     running = false;              
                     reminderThread.interrupt();   
-                    System.out.println("Bye!");
+                    System.out.println("Bye");
                     return;
                 }
                 default -> System.out.println("Invalid choice, try again.");
